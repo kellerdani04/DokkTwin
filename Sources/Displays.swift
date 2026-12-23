@@ -43,14 +43,17 @@ enum Displays {
         guard let count = symbol("CGSGetNumberOfDisplayModes", as: CountFn.self),
               let describe = symbol("CGSGetDisplayModeDescriptionOfLength", as: DescribeFn.self) else { return [] }
         var n: Int32 = 0
-        guard count(display, &n) == 0, n > 0 else { return [] }
+        _ = count(display, &n)
+        guard n > 0 else { return [] }
         let buffer = UnsafeMutableRawPointer.allocate(byteCount: recordSize, alignment: 8)
         defer { buffer.deallocate() }
-        return (0..<n).compactMap { i in
+        return (0..<n).compactMap { (i: Int32) -> DisplayMode? in
             memset(buffer, 0, recordSize)
-            guard describe(display, i, buffer, Int32(recordSize)) == 0 else { return nil }
+            _ = describe(display, i, buffer, Int32(recordSize))
+            let width = Int(buffer.load(fromByteOffset: 8, as: UInt32.self))
+            guard width > 0 else { return nil }
             return DisplayMode(index: i,
-                               width: Int(buffer.load(fromByteOffset: 8, as: UInt32.self)),
+                               width: width,
                                height: Int(buffer.load(fromByteOffset: 12, as: UInt32.self)),
                                refresh: Int(buffer.load(fromByteOffset: 190, as: UInt16.self)),
                                scaled: buffer.load(fromByteOffset: 208, as: Float.self) > 1.5)

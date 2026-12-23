@@ -12,11 +12,14 @@ Két külön monitor egy MacBookon, egyetlen USB-C kábellel, a ThinkPad USB-C D
 
 A dokkoló firmware-ét nem módosítja. A tápkábel kihúzása mindent visszaállít.
 
-## Telepítés
+## Fordítás és telepítés (Macen)
 
-1. Nyisd meg a `DokkTwin.dmg` fájlt, és húzd a programot az Alkalmazások mappába.
-2. Az első indítást a macOS letiltja, mert a program nincs az Apple-nél hitelesítve. Engedélyezés:
-   Rendszerbeállítások → Adatvédelem és biztonság → Megnyitás mindenképp.
+1. A GitHubon: **Code → Download ZIP**. A Safari a Letöltések mappába csomagolja ki.
+2. A Terminálban: `bash ~/Downloads/DokkTwin-main/build.sh`
+   Ha hiányzik az Apple fordítója, a felugró ablakban telepítsd, majd futtasd újra a parancsot.
+3. Nyisd meg a `build/DokkTwin.dmg` fájlt, és húzd a programot az Alkalmazások mappába.
+
+Újrafordítás után a képernyőfelvételi engedélyt újra meg kell adni.
 
 ## Használat
 
@@ -31,7 +34,3 @@ Ha a laptopot lehúzod a dokkolóról, a chip visszaáll, ezért újracsatlakoz�
 - „Két külön asztal” módban a másolásvédett videó (például Netflix) fekete. „Egy széles asztal” módban nem.
 - Nem nyilvános macOS-funkciókra épül, egy rendszerfrissítés elronthatja.
 - **Ne frissítsd a dokkoló firmware-ét**: az újabb kiadásból hiányozhat a képosztás.
-
-## Fordítás
-
-Macen: `bash build.sh`. Az eredmény: `build/DokkTwin.dmg`.
